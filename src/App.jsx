@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AudioLines, Check, ChevronDown, Download, Github, Headphones, Heart, Menu, Music2, Palette, Smartphone, WifiOff, X } from 'lucide-react'
 
 import libraryScreen from './assets/library.png'
@@ -34,6 +34,7 @@ const tabs = [
 ]
 
 function App() {
+  const previewDialog = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeTab, setActiveTab] = useState(0)
   const selected = tabs[activeTab]
@@ -105,9 +106,18 @@ function App() {
       </section>
 
       <section className="overflow-hidden rounded-[28px] bg-white px-6 py-14 md:px-14 md:py-20">
-        <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-2 md:gap-20">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
           <div><span className={pill}>Por dentro do GoSong</span><h2 className="mt-6 font-['Manrope',sans-serif] text-4xl leading-tight font-semibold tracking-[-0.05em] md:text-5xl">Pequenos detalhes.<br />Um grande play.</h2><div role="tablist" aria-label="Explore as telas do app" className="mt-8 flex flex-wrap gap-2">{tabs.map((tab, index) => <button key={tab.screen} role="tab" id={`tab-${index}`} aria-selected={activeTab === index} aria-controls="app-panel" onClick={() => setActiveTab(index)} className={`rounded-full px-4 py-2.5 text-sm transition ${focus} ${activeTab === index ? 'bg-[#19151a] text-white' : 'bg-[#f4f1f4] text-[#6a606b] hover:bg-[#e9f0fc]'}`}>{tab.label}</button>)}</div><div id="app-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`} className="mt-8 min-h-32"><h3 className="text-2xl font-semibold tracking-tight">{selected.title}</h3><p className="mt-3 max-w-96 leading-relaxed text-[#777078]">{selected.text}</p></div><div className="mt-6 flex items-start gap-3 border-t border-[#eee9ee] pt-6 text-sm leading-relaxed text-[#6e7e96]"><Music2 size={20} className="shrink-0 text-[#3574d5]" /><p>Equalizador, temporizador e reprodução em segundo plano. Seu som acompanha o seu dia.</p></div></div>
-          <div className="relative flex min-h-[560px] items-center justify-center rounded-[24px] bg-[#eef3fb]"><div aria-hidden="true" className="absolute size-64 rounded-full bg-[#eb68a4]/15" /><Phone eager screen={selected.screen} className="relative my-7 w-[230px] rotate-[3deg]" /><p className="absolute bottom-3 text-xs text-[#62748e]">Telas do app com conteúdo de demonstração.</p></div>
+          <figure className="m-0 flex w-full flex-col items-center rounded-[24px] bg-[#eef3fb] p-3 sm:p-5">
+            <button type="button" onClick={() => previewDialog.current.showModal()} aria-label={`Ampliar captura: ${selected.label}`} className={`block w-full max-w-[400px] cursor-zoom-in overflow-hidden rounded-xl bg-[#090909] shadow-lg ${focus}`}>
+              <img src={screens[selected.screen]} alt={`Captura original do guia do GoSong: ${selected.label}`} width="400" height="820" loading="eager" className="block h-auto w-full" />
+            </button>
+            <figcaption className="mt-4 text-center text-sm leading-6 text-[#62748e]">Captura do guia do app, sem cortes.<br />Clique para ampliar.</figcaption>
+          </figure>
+          <dialog ref={previewDialog} aria-label="Captura ampliada do GoSong" onClick={(event) => { if (event.target === event.currentTarget) previewDialog.current.close() }} className="fixed inset-0 m-auto max-h-[95dvh] w-[min(95vw,480px)] overflow-y-auto rounded-2xl border border-white/20 bg-[#090909] p-4 text-white shadow-2xl backdrop:bg-black/80">
+            <div className="sticky top-0 mb-4 flex items-center justify-between gap-4 rounded-xl bg-[#171717] px-4 py-2"><span>{selected.label}</span><button autoFocus type="button" onClick={() => previewDialog.current.close()} aria-label="Fechar captura ampliada" className={`rounded-lg p-2 hover:bg-white/10 ${focus}`}><X size={22} /></button></div>
+            <img src={screens[selected.screen]} alt={`Captura completa do guia do GoSong: ${selected.label}`} width="400" height="820" className="mx-auto block h-auto w-full max-w-[400px]" />
+          </dialog>
         </div>
       </section>
 
