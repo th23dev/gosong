@@ -1,0 +1,58 @@
+﻿[
+    {
+        "src":  "01-player.png",
+        "title":  "Sua música, no seu ritmo.",
+        "description":  "Ouça seus arquivos locais com o player do go song.",
+        "alt":  "Player do go song com disco de vinil, capa azul e controles rosa.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "02-biblioteca.png",
+        "title":  "Sua coleção em um só lugar.",
+        "description":  "Reúna músicas, favoritos e playlists na sua biblioteca.",
+        "alt":  "Biblioteca do go song com favoritos, criação de playlist e músicas locais.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "03-fila.png",
+        "title":  "Você escolhe o próximo som.",
+        "description":  "Organize a fila e mude a ordem das músicas.",
+        "alt":  "Fila do go song com três músicas e controles de organização.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "04-letras.png",
+        "title":  "Acompanhe cada verso.",
+        "description":  "Veja suas letras locais sincronizadas com a música.",
+        "alt":  "Letra sincronizada com o verso atual destacado em amarelo.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "05-equalizador.png",
+        "title":  "Ajuste o som ao seu gosto.",
+        "description":  "Personalize o equalizador e salve seus perfis de áudio.",
+        "alt":  "Equalizador do go song com cinco bandas e perfis de áudio.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "06-temas.png",
+        "title":  "Um player com a sua cara.",
+        "description":  "Explore os sete estilos: Clean, Atmosfera, Vinil, Degradê, Minimalista, Capa em destaque e Retrô.",
+        "alt":  "Galeria com as prévias reais dos sete temas: Clean, Atmosfera, Vinil, Degradê, Minimalista, Capa em destaque e Retrô.",
+        "width":  400,
+        "height":  820
+    },
+    {
+        "src":  "07-estatisticas.png",
+        "title":  "Seu som. Em números.",
+        "description":  "Confira tempo ouvindo, reproduções e favoritos.",
+        "alt":  "Estatísticas do go song em cartões amarelo, azul e rosa.",
+        "width":  400,
+        "height":  820
+    }
+]

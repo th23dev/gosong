@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>go song — Carrossel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}header{max-width:1300px;margin:auto;padding:48px 24px 24px}.brand{font-size:22px;font-weight:800;color:#ed63a3}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-2px;margin:18px 0}header p{color:#aaa;line-height:1.6}.actions{display:flex;gap:12px;margin-top:24px}button{background:#eeee32;color:#090909;border:0;border-radius:24px;padding:12px 22px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #488cf6;outline-offset:4px}.carousel{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(24px,calc((100vw - 1252px)/2)) 48px;scrollbar-color:#ed63a3 #191919}article{flex:0 0 300px;scroll-snap-align:center}.screen{padding:8px;border:1px solid #333;border-radius:24px;background:#151515;overflow:hidden}img{display:block;width:100%;height:auto;border-radius:16px}h2{font-size:21px;line-height:1.25;letter-spacing:-.5px}article p{font-size:15px;color:#aaa;line-height:1.6}footer{padding:0 24px 24px;text-align:center;color:#777;font-size:13px}@media(max-width:500px){article{flex-basis:78vw}header{padding-top:28px}}
+</style>
+<header><div class="brand">go song</div><h1>Sua música vai com você.</h1><p>Conheça o player offline para Android.</p><div class="actions"><button type="button" id="previous" aria-label="Tela anterior">← Anterior</button><button type="button" id="next" aria-label="Próxima tela">Próxima →</button></div></header>
+<main class="carousel" aria-label="Telas do go song" tabindex="0">
+<article><div class="screen"><img src="01-player.png" alt="Player do go song com disco de vinil, capa azul e controles rosa." width="400" height="820"></div><h2>Sua música, no seu ritmo.</h2><p>Ouça seus arquivos locais com o player do go song.</p></article>
+<article><div class="screen"><img src="02-biblioteca.png" alt="Biblioteca do go song com favoritos, criação de playlist e músicas locais." width="400" height="820"></div><h2>Sua coleção em um só lugar.</h2><p>Reúna músicas, favoritos e playlists na sua biblioteca.</p></article>
+<article><div class="screen"><img src="03-fila.png" alt="Fila do go song com três músicas e controles de organização." width="400" height="820"></div><h2>Você escolhe o próximo som.</h2><p>Organize a fila e mude a ordem das músicas.</p></article>
+<article><div class="screen"><img src="04-letras.png" alt="Letra sincronizada com o verso atual destacado em amarelo." width="400" height="820"></div><h2>Acompanhe cada verso.</h2><p>Veja suas letras locais sincronizadas com a música.</p></article>
+<article><div class="screen"><img src="05-equalizador.png" alt="Equalizador do go song com cinco bandas e perfis de áudio." width="400" height="820"></div><h2>Ajuste o som ao seu gosto.</h2><p>Personalize o equalizador e salve seus perfis de áudio.</p></article>
+<article><div class="screen"><img src="06-temas.png" alt="Galeria com as prévias reais dos sete temas: Clean, Atmosfera, Vinil, Degradê, Minimalista, Capa em destaque e Retrô." width="400" height="820"></div><h2>Um player com a sua cara.</h2><p>Explore os sete estilos: Clean, Atmosfera, Vinil, Degradê, Minimalista, Capa em destaque e Retrô.</p></article>
+<article><div class="screen"><img src="07-estatisticas.png" alt="Estatísticas do go song em cartões amarelo, azul e rosa." width="400" height="820"></div><h2>Seu som. Em números.</h2><p>Confira tempo ouvindo, reproduções e favoritos.</p></article>
+</main>
+<footer>Capturas reais da interface com dados de demonstração.</footer>
+<script>
+const carousel=document.querySelector('.carousel');
+function move(direction){const step=carousel.querySelector('article').getBoundingClientRect().width+28;carousel.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+document.querySelector('#previous').onclick=()=>move(-1);
+document.querySelector('#next').onclick=()=>move(1);
+</script>
+</html>
+
