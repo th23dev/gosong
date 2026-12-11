@@ -1,6 +1,12 @@
 import { useState } from 'react'
 import { AudioLines, Check, ChevronDown, Download, Github, Headphones, Heart, Menu, Music2, Palette, Smartphone, WifiOff, X } from 'lucide-react'
 
+import libraryScreen from './assets/library.png'
+import lyricsScreen from './assets/lyrics.png'
+import themesScreen from './assets/themes.png'
+import playerScreen from './assets/player.png'
+const screens = { library: libraryScreen, lyrics: lyricsScreen, themes: themesScreen, player: playerScreen }
+
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 const apk = asset('downloads/go-song-2.1.0.apk')
 const repo = 'https://github.com/th23dev/gosong_apk'
@@ -12,11 +18,11 @@ function DownloadButton({ dark = true, className = '' }) {
   return <a href={apk} download="GoSong-2.1.0.apk" className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 motion-reduce:transform-none ${focus} ${dark ? 'bg-[#171318] text-white hover:bg-[#32242f]' : 'bg-white text-[#181519] hover:bg-[#edf4ff]'} ${className}`}><Download size={18} /> Baixar para Android</a>
 }
 
-function Phone({ screen = 'player', className = '' }) {
+function Phone({ screen = 'player', className = '', eager = false }) {
   return <div className={`relative w-[240px] rounded-[38px] border-[6px] border-[#252127] bg-[#090909] p-1 shadow-[0_25px_60px_-18px_#18081599] ring-1 ring-black/60 ${className}`}>
     <div className="absolute -right-[8px] top-24 h-12 w-[3px] rounded-r bg-[#343036]" />
     <div className="flex h-7 items-center justify-between px-5 text-[10px] font-semibold text-white" aria-hidden="true"><span>9:41</span><span className="h-2.5 w-14 rounded-full bg-black" /><span>▴ ▰</span></div>
-    <img src={asset(`images/${screen}.png`)} alt={screen === 'player' ? 'Player do GoSong com capa em vinil, controles de reprodução e letra' : `Tela de ${screen === 'library' ? 'biblioteca' : screen === 'themes' ? 'temas' : 'letras'} do GoSong`} width="400" height="820" className="block w-full rounded-b-[26px]" loading={screen === 'player' ? 'eager' : 'lazy'} />
+    <img src={screens[screen]} alt={screen === 'player' ? 'Player do GoSong com capa em vinil, controles de reprodução e letra' : `Tela de ${screen === 'library' ? 'biblioteca' : screen === 'themes' ? 'temas' : 'letras'} do GoSong`} width="400" height="820" className="block w-full rounded-b-[26px]" loading={eager || screen === 'player' ? 'eager' : 'lazy'} />
     <div className="mx-auto my-2 h-1 w-20 rounded-full bg-white/70" />
   </div>
 }
@@ -85,7 +91,7 @@ function App() {
           <div className="relative flex flex-col items-center justify-center overflow-hidden bg-[#eaf1fc] px-7 pt-10 pb-8 lg:pt-12">
             <div className="mb-6 flex w-full max-w-[310px] items-center justify-between text-xs font-medium tracking-widest text-[#4b6488] uppercase"><span>Dentro do GoSong</span><Music2 size={17} /></div>
             <div className="w-full max-w-[310px] overflow-hidden rounded-[22px] bg-[#090909] p-3 shadow-[0_20px_45px_-20px_#163c7855]">
-              <img src={asset('images/library.png')} alt="Biblioteca do GoSong: favoritos em No repeat, criação de playlists em Novo mix e lista de músicas locais" width="400" height="820" loading="lazy" className="h-[380px] w-full object-cover object-top sm:h-[400px]" />
+              <img src={libraryScreen} alt="Biblioteca do GoSong: favoritos em No repeat, criação de playlists em Novo mix e lista de músicas locais" width="400" height="820" loading="lazy" className="h-[380px] w-full object-cover object-top sm:h-[400px]" />
             </div>
             <div className="mt-6 flex w-full max-w-[310px] items-start gap-3"><WifiOff size={19} className="mt-0.5 shrink-0 text-[#326dca]" /><div><p className="text-sm font-semibold text-[#243c61]">Se está no celular, pode dar play.</p><p className="mt-1 text-sm leading-6 text-[#62748e]">Sem conexão para reproduzir seus arquivos.</p></div></div>
             <p className="mt-5 text-xs text-[#62748e]">Tela real do app · coleção de demonstração</p>
@@ -101,7 +107,7 @@ function App() {
       <section className="overflow-hidden rounded-[28px] bg-white px-6 py-14 md:px-14 md:py-20">
         <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-2 md:gap-20">
           <div><span className={pill}>Por dentro do GoSong</span><h2 className="mt-6 font-['Manrope',sans-serif] text-4xl leading-tight font-semibold tracking-[-0.05em] md:text-5xl">Pequenos detalhes.<br />Um grande play.</h2><div role="tablist" aria-label="Explore as telas do app" className="mt-8 flex flex-wrap gap-2">{tabs.map((tab, index) => <button key={tab.screen} role="tab" id={`tab-${index}`} aria-selected={activeTab === index} aria-controls="app-panel" onClick={() => setActiveTab(index)} className={`rounded-full px-4 py-2.5 text-sm transition ${focus} ${activeTab === index ? 'bg-[#19151a] text-white' : 'bg-[#f4f1f4] text-[#6a606b] hover:bg-[#e9f0fc]'}`}>{tab.label}</button>)}</div><div id="app-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`} className="mt-8 min-h-32"><h3 className="text-2xl font-semibold tracking-tight">{selected.title}</h3><p className="mt-3 max-w-96 leading-relaxed text-[#777078]">{selected.text}</p></div><div className="mt-6 flex items-start gap-3 border-t border-[#eee9ee] pt-6 text-sm leading-relaxed text-[#6e7e96]"><Music2 size={20} className="shrink-0 text-[#3574d5]" /><p>Equalizador, temporizador e reprodução em segundo plano. Seu som acompanha o seu dia.</p></div></div>
-          <div className="relative flex min-h-[560px] items-center justify-center rounded-[24px] bg-[#eef3fb]"><div aria-hidden="true" className="absolute size-64 rounded-full bg-[#eb68a4]/15" /><Phone key={selected.screen} screen={selected.screen} className="relative my-7 w-[230px] rotate-[3deg]" /><p className="absolute bottom-3 text-xs text-[#62748e]">Telas do app com conteúdo de demonstração.</p></div>
+          <div className="relative flex min-h-[560px] items-center justify-center rounded-[24px] bg-[#eef3fb]"><div aria-hidden="true" className="absolute size-64 rounded-full bg-[#eb68a4]/15" /><Phone eager screen={selected.screen} className="relative my-7 w-[230px] rotate-[3deg]" /><p className="absolute bottom-3 text-xs text-[#62748e]">Telas do app com conteúdo de demonstração.</p></div>
         </div>
       </section>
 

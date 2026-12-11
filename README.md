@@ -21,7 +21,7 @@ O build estático é gerado em `dist/`. A base `/gosong/` corresponde ao site ht
 
 ## Conteúdo e downloads
 
-- As imagens em `public/images/` vêm do guia visual do GoSong e contêm dados demonstrativos.
+- As capturas em `src/assets/` são importadas pelo Vite com nomes versionados, vêm do guia visual do GoSong e contêm dados demonstrativos.
 - O APK 2.1.0 em `public/downloads/` foi copiado do build release local do app; não é recompilado pelo site.
 - Os botões de download entregam o APK diretamente, sem depender de uma release no GitHub.
 - Para trocar o APK, atualize o arquivo e os dados de versão, tamanho e compatibilidade em `src/App.jsx`.
