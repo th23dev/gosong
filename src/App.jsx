@@ -86,9 +86,28 @@ function App() {
       <section id="recursos" aria-labelledby="features-title" className="scroll-mt-28">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 px-1"><h2 id="features-title" className="text-3xl font-semibold tracking-tight">Recursos</h2><p className="text-sm text-[#656c78]">Biblioteca, reprodução e ajustes de áudio.</p></div>
         <div className="features-grid">
-          <article className="bento-card feature-library"><div><span className="text-xs font-medium text-[#aaa4ad]">Biblioteca</span><h3>Músicas, favoritos<br />e playlists</h3><p>Busque arquivos no celular, filtre pastas e crie seus mixes.</p></div><img src={tabs[1].image} alt={tabs[1].alt} width="400" height="820" loading="lazy" /></article>
-          <article className="bento-card feature-lyrics"><span className={pill}>Letras</span><h3>Importe arquivos LRC</h3><p>Acompanhe os versos sincronizados ou abra uma letra em texto.</p><img src={tabs[3].image} alt={tabs[3].alt} width="400" height="820" loading="lazy" /></article>
-          <article className="bento-card feature-equalizer"><span className={pill}>Áudio</span><h3>Equalizador de 5 bandas</h3><p>Ajuste as frequências e salve seus perfis de áudio.</p><a href="#telas" className={`mt-5 inline-block text-sm font-semibold underline underline-offset-4 ${focus}`}>Ver telas do app</a></article>
+          <article className="bento-card feature-library"><div><span className="text-xs font-medium text-[#aaa4ad]">Biblioteca</span><h3>Músicas, favoritos<br />e playlists</h3><p>Busque arquivos no celular, filtre pastas e crie seus mixes.</p></div><div className="library-podium" role="group" aria-label="Player, biblioteca e fila do GoSong">
+              {[{ slide: tabs[0], rank: 'second' }, { slide: tabs[1], rank: 'first' }, { slide: tabs[2], rank: 'third' }].map(({ slide, rank }) => <div key={rank} className={`podium-phone podium-${rank}`}>
+                <div className="podium-camera" aria-hidden="true" />
+                <img src={slide.image} alt={slide.alt} width="400" height="820" loading="lazy" />
+                <div className="podium-home" aria-hidden="true" />
+              </div>)}
+            </div></article>
+          <article className="bento-card feature-lyrics"><span className={pill}>Letras</span><h3>Importe arquivos LRC</h3><p>Acompanhe os versos sincronizados ou abra uma letra em texto.</p>
+            <div className="lyrics-wave" aria-hidden="true">
+              <svg viewBox="0 0 320 80" fill="none">{[12, 20, 34, 18, 46, 60, 36, 24, 50, 68, 42, 26, 54, 76, 48, 30, 18, 40, 58, 32, 20, 44, 64, 38, 24, 48, 30, 16, 26, 12].map((height, index) => <rect key={index} x={index * 10.5 + 2} y={(80 - height) / 2} width="5" height={height} rx="2.5" fill="currentColor" opacity={index < 14 ? 0.85 : 0.22} />)}</svg>
+              <div className="lyrics-timeline"><span /></div>
+            </div><img src={tabs[3].image} alt={tabs[3].alt} width="400" height="820" loading="lazy" /></article>
+          <article className="bento-card feature-equalizer"><div className="equalizer-copy"><span className={pill}>Áudio</span><h3>Equalizador de 5 bandas</h3><p>Ajuste as frequências e salve seus perfis de áudio.</p><a href="#telas" className={`mt-5 inline-block text-sm font-semibold underline underline-offset-4 ${focus}`}>Ver telas do app</a></div>
+            <svg className="equalizer-art" viewBox="0 0 250 190" aria-hidden="true" fill="none">
+              <rect x="1" y="1" width="248" height="188" rx="22" fill="#171717" />
+              {[{ y: 88, label: '60' }, { y: 63, label: '230' }, { y: 105, label: '910' }, { y: 48, label: '3.6k' }, { y: 77, label: '14k' }].map(({ y, label }, index) => <g key={label}>
+                <path d={`M${37 + index * 44} 30V142`} stroke="#454545" strokeWidth="4" strokeLinecap="round" />
+                <path d={`M${37 + index * 44} ${y}V142`} stroke="#eb68a4" strokeWidth="4" strokeLinecap="round" />
+                <rect x={27 + index * 44} y={y - 5} width="20" height="10" rx="5" fill="#eb68a4" />
+                <text x={37 + index * 44} y="167" textAnchor="middle" fill="#bdbdbd" fontSize="10">{label}</text>
+              </g>)}
+            </svg></article>
           <article className="bento-card feature-themes"><div><span className={pill}>Aparência</span><h3>7 temas para o player</h3><p>Clean, Atmosfera, Vinil, Degradê, Minimalista, Capa em destaque e Retrô.</p></div><img src={tabs[5].image} alt={tabs[5].alt} width="400" height="820" loading="lazy" /></article>
           <article className="bento-card feature-queue"><div><span className={pill}>Reprodução</span><h3>Fila e temporizador</h3><p>Mude a ordem das faixas e programe quando a música deve parar.</p></div><img src={tabs[2].image} alt={tabs[2].alt} width="400" height="820" loading="lazy" /></article>
         </div>
